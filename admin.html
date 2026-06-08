@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SiRuang FEB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 24px rgba(245, 158, 11, 0.2);
+        }
+        .header h1 {
+            font-family: 'Syne', sans-serif;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+        .back-btn {
+            display: inline-block;
+            background: white;
+            color: #F59E0B;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #F59E0B;
+        }
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        .section h2 {
+            font-family: 'Syne', sans-serif;
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .booking-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        .booking-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .booking-meta {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+        .btn-approve {
+            background: #22c55e;
+            color: white;
+        }
+        .btn-approve:hover {
+            background: #16a34a;
+        }
+        .btn-reject {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-reject:hover {
+            background: #dc2626;
+        }
+        .file-list {
+            margin-top: 1rem;
+        }
+        .file-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.85rem;
+        }
+        .file-item:hover {
+            background: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Kembali ke Dashboard</a>
+        
+        <div class="header">
+            <h1>🔐 Panel Admin</h1>
+            <p>Kelola booking dan surat izin organisasi</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total-bookings">0</div>
+                <div class="stat-label">Total Booking</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pending-bookings">0</div>
+                <div class="stat-label">Menunggu Approval</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="org-bookings">0</div>
+                <div class="stat-label">Booking Organisasi</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📋 Booking Organisasi</h2>
+            <div id="org-bookings-list"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        function loadBookings() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY_BOOKINGS) || '[]'); }
+            catch { return []; }
+        }
+
+        function renderAdmin() {
+            const bookings = loadBookings();
+            const orgBookings = bookings.filter(b => b.type === 'org' && b.status === 'active');
+
+            document.getElementById('total-bookings').textContent = bookings.length;
+            document.getElementById('org-bookings').textContent = orgBookings.length;
+
+            const listHtml = orgBookings.length === 0 
+                ? '<p style="color:#64748b;text-align:center;padding:2rem;">Belum ada booking organisasi.</p>'
+                : orgBookings.map(b => `
+                    <div class="booking-item">
+                        <div class="booking-header">
+                            <div>
+                                <div class="booking-title">${b.org} - ${b.kegiatan}</div>
+                                <div class="booking-meta">${b.roomId} · ${b.date} · ${b.startTime}–${b.endTime}</div>
+                                <div class="booking-meta">Dibooking oleh: <strong>${b.bookedByName || b.bookedBy}</strong></div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-reject" onclick="cancelBooking('${b.id}')">Batalkan</button>
+                            </div>
+                        </div>
+                        ${b.files && b.files.length > 0 ? `
+                            <div class="file-list">
+                                <strong style="font-size:0.85rem;color:#334155;">Surat Izin:</strong>
+                                <div style="margin-top:0.5rem;">
+                                    ${b.files.map(f => `
+                                        <a href="${f.data}" download="${f.name}" class="file-item">
+                                            📄 ${f.name}
+                                        </a>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                        ${b.note ? `<p style="margin-top:1rem;font-size:0.85rem;color:#64748b;"><em>${b.note}</em></p>` : ''}
+                    </div>
+                `).join('');
+
+            document.getElementById('org-bookings-list').innerHTML = listHtml;
+        }
+
+        function cancelBooking(bookingId) {
+            if (!confirm('Batalkan booking ini?')) return;
+            
+            const bookings = loadBookings();
+            const idx = bookings.findIndex(b => b.id === bookingId);
+            if (idx === -1) return;
+            
+            bookings[idx].status = 'cancelled';
+            bookings[idx].cancelledAt = new Date().toISOString();
+            localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(bookings));
+            
+            alert('Booking berhasil dibatalkan.');
+            renderAdmin();
+        }
+
+        renderAdmin();
+    </script>
+</body>
+</html>

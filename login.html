@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SiRuang FEB</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 440px;
+        }
+        .logo-section { text-align: center; margin-bottom: 2rem; }
+        .logo-icon {
+            width: 120px !important;
+            height: 120px !important;
+            background: white !important;
+            border-radius: 20px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 auto 1.5rem auto !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+       
+        } 
+        .logo-icon img {
+            width: 100px !important;
+            height: 100px !important;
+            object-fit: contain !important;
+        }
+
+        .logo-title { font-weight: 700; font-size: 1.8rem; color: #0f172a; margin-bottom: 0.3rem; }
+        .logo-subtitle { color: #64748b; font-size: 0.9rem; }
+        
+        .mode-toggle {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 1.5rem;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: #64748b;
+        }
+        .mode-btn.active {
+            background: white;
+            color: #F59E0B;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #F59E0B;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .error-message {
+            background: #fef2f2;
+            border: 1.5px solid #fee2e2;
+            color: #ef4444;
+            padding: 0.875rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .error-message.show { display: block; }
+        .success-message {
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            color: #16a34a;
+            padding: 0.875rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .success-message.show { display: block; }
+        .info-box {
+            background: #eff6ff;
+            border: 1.5px solid #dbeafe;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #3b82f6;
+            line-height: 1.6;
+        }
+        .info-box strong { display: block; margin-bottom: 0.3rem; color: #1e40af; }
+        .loading {
+            display: inline-block;
+            width: 20px; height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <img src="logo-feb.png" alt="Logo SiRuang Kelas">
+            </div>
+            <h1 class="logo-title">SiRuang Kelas</h1>
+            <p class="logo-subtitle">Sistem Manajemen Ruang Kelas</p>
+        </div>
+        
+        <div class="mode-toggle">
+            <button type="button" class="mode-btn active" id="btn-signup">Daftar</button>
+            <button type="button" class="mode-btn" id="btn-signin">Masuk</button>
+        </div>
+        
+        <div id="error-message" class="error-message"></div>
+        <div id="success-message" class="success-message"></div>
+        
+        <form id="auth-form">
+            <div class="form-group" id="fg-role">
+                <label for="role">Pilih Peran Anda</label>
+                <select id="role" required>
+                    <option value="student">👨‍🎓 Mahasiswa</option>
+                    <option value="teacher">👨‍🏫 Dosen</option>
+                    <option value="admin">🔐 Admin</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email UNSIKA</label>
+                <input type="email" id="email" placeholder="nama@student.unsika.ac.id" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Minimal 6 karakter" required>
+            </div>
+            
+            <div class="form-group" id="fg-confirm">
+                <label for="confirm-password">Konfirmasi Password</label>
+                <input type="password" id="confirm-password" placeholder="Ulangi password" required>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="btn-submit">Daftar & Masuk</button>
+        </form>
+        
+        <div class="info-box">
+            <strong>📌 Informasi:</strong>
+            • Mahasiswa: @student.unsika.ac.id<br>
+            • Dosen: @teacher.unsika.ac.id<br>
+            • Admin: @feb.unsika.ac.id<br>
+            • Password minimal 6 karakter
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #e2e8f0;">
+            <button onclick="clearTestData()" style="background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">
+                🗑️ Clear Data Login
+            </button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://xveyiakqsrigrhzhsgdq.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_EHeJ0xJ02gH_JZWsHg3swA_lkdQCvrR';
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+       
+        // Form submit handler
+document.getElementById('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+    const role = document.getElementById('role').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const btnSubmit = document.getElementById('btn-submit');
+    
+    clearMessages();
+    
+    // Validasi password
+    if (password.length < 6) {
+        showError('Password minimal 6 karakter!');
+        return;
+    }
+    
+    // Validasi domain email
+    const allowedDomains = ['@student.unsika.ac.id', '@teacher.unsika.ac.id', '@feb.unsika.ac.id'];
+    if (!allowedDomains.some(domain => email.endsWith(domain))) {
+        showError('Email harus menggunakan domain UNSIKA!');
+        return;
+    }
+    
+    // Mode Signup
+    if (currentMode === 'signup') {
+        if (password !== confirmPassword) {
+            showError('Password dan konfirmasi tidak cocok!');
+            return;
+        }
+        
+        // Show loading
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<span class="loading"></span> Memproses...';
+        
+        try {
+            const { data, error } = await sb.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: { role: role, full_name: generateFullName(email, role) }
+                }
+            });
+            
+            if (error) {
+                if (error.message.includes('already registered')) {
+                    showSuccess('Akun sudah terdaftar! Silakan login.');
+                    setTimeout(() => {
+                        document.getElementById('btn-signin').click();
+                    }, 1500);
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = 'Daftar & Masuk';
+                    return;
+                }
+                throw error;
+            }
+            
+            if (data.session) {
+                await handleSuccess(data.user);
+            } else {
+                showSuccess('Pendaftaran berhasil! Silakan cek email.');
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Daftar & Masuk';
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showError('Terjadi kesalahan. Coba lagi.');
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = 'Daftar & Masuk';
+        }
+        
+    } else {
+        // Mode Signin
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<span class="loading"></span> Memproses...';
+        
+        try {
+            const { data, error } = await sb.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+            
+            if (error) {
+                showError('Email atau password salah!');
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Masuk';
+                return;
+            }
+            
+            await handleSuccess(data.user);
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showError('Terjadi kesalahan. Coba lagi.');
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = 'Masuk';
+        }
+    }
+});
+
+// Fungsi handle sukses login dengan redirect otomatis
+async function handleSuccess(user) {
+    let role = 'student';
+    let fullName = '';
+    
+    // Ambil role dari user metadata
+    if (user.user_metadata?.role) {
+        role = user.user_metadata.role;
+    } else if (user.email.endsWith('@teacher.unsika.ac.id')) {
+        role = 'teacher';
+    } else if (user.email.endsWith('@feb.unsika.ac.id')) {
+        role = 'admin';
+    }
+    
+    fullName = user.user_metadata?.full_name || generateFullName(user.email, role);
+    
+    // Simpan data user ke localStorage
+    localStorage.setItem('siRuang_user', JSON.stringify({
+        email: user.email,
+        role: role,
+        fullName: fullName,
+        loginTime: new Date().toISOString()
+    }));
+    
+    // REDIRECT OTOMATIS BERDASARKAN ROLE/EMAIL
+    if (role === 'admin' || user.email.endsWith('@feb.unsika.ac.id')) {
+        // Admin redirect ke admin.html
+        window.location.href = 'admin.html';
+    } else {
+        // Mahasiswa/Dosen redirect ke index.html (dashboard)
+        window.location.href = 'index.html';
+    }
+}
+
+function generateFullName(email, role) {
+    const namePart = email.split('@')[0].replace(/[._]/g, ' ');
+    const capitalized = namePart.split(' ').map(w => 
+        w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+    ).join(' ');
+    if (role === 'admin') return 'Administrator FEB';
+    return capitalized;
+}
+
+function showError(msg) {
+    const el = document.getElementById('error-message');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function showSuccess(msg) {
+    const el = document.getElementById('success-message');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function clearMessages() {
+    document.getElementById('error-message').classList.remove('show');
+    document.getElementById('success-message').classList.remove('show');
+}
+        let currentMode = 'signup';
+        
+        window.addEventListener('DOMContentLoaded', async () => {
+            const { data: { session } } = await sb.auth.getSession();
+            if (session) {
+                await handleSuccess(session.user);
+            }
+        });
+        
+        document.getElementById('btn-signup').addEventListener('click', function() {
+            currentMode = 'signup';
+            document.getElementById('btn-signup').classList.add('active');
+            document.getElementById('btn-signin').classList.remove('active');
+            document.getElementById('fg-role').classList.remove('hidden');
+            document.getElementById('fg-confirm').classList.remove('hidden');
+            document.getElementById('btn-submit').textContent = 'Daftar & Masuk';
+            clearMessages();
+        });
+        
+        document.getElementById('btn-signin').addEventListener('click', function() {
+            currentMode = 'signin';
+            document.getElementById('btn-signin').classList.add('active');
+            document.getElementById('btn-signup').classList.remove('active');
+            document.getElementById('fg-role').classList.add('hidden');
+            document.getElementById('fg-confirm').classList.add('hidden');
+            document.getElementById('btn-submit').textContent = 'Masuk';
+            clearMessages();
+        });
+        
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const btnSubmit = document.getElementById('btn-submit');
+            
+            clearMessages();
+            
+            if (password.length < 6) {
+                showError('Password minimal 6 karakter!');
+                return;
+            }
+            
+            const allowedDomains = ['@student.unsika.ac.id', '@teacher.unsika.ac.id', '@feb.unsika.ac.id'];
+            if (!allowedDomains.some(domain => email.endsWith(domain))) {
+                showError('Email harus menggunakan domain UNSIKA!');
+                return;
+            }
+            
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<span class="loading"></span> Memproses...';
+            
+            try {
+                if (currentMode === 'signup') {
+                    if (password !== confirmPassword) {
+                        showError('Password dan konfirmasi tidak cocok!');
+                        btnSubmit.disabled = false;
+                        btnSubmit.textContent = 'Daftar & Masuk';
+                        return;
+                    }
+                    
+                    const { data, error } = await sb.auth.signUp({
+                        email: email,
+                        password: password,
+                        options: {
+                            data: { role: role, full_name: generateFullName(email, role) }
+                        }
+                    });
+                    
+                    if (error) {
+                        if (error.message.includes('already registered')) {
+                            showSuccess('Akun sudah terdaftar! Silakan login.');
+                            setTimeout(() => {
+                                document.getElementById('btn-signin').click();
+                            }, 1500);
+                            btnSubmit.disabled = false;
+                            btnSubmit.textContent = 'Daftar & Masuk';
+                            return;
+                        }
+                        throw error;
+                    }
+                    
+                    if (data.session) {
+                        await handleSuccess(data.user);
+                    } else {
+                        showSuccess('Pendaftaran berhasil! Silakan cek email.');
+                        btnSubmit.disabled = false;
+                        btnSubmit.textContent = 'Daftar & Masuk';
+                    }
+                    
+                } else {
+                    const { data, error } = await sb.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+                    
+                    if (error) {
+                        showError('Email atau password salah!');
+                        btnSubmit.disabled = false;
+                        btnSubmit.textContent = 'Masuk';
+                        return;
+                    }
+                    
+                    await handleSuccess(data.user);
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Terjadi kesalahan. Coba lagi.');
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = currentMode === 'signup' ? 'Daftar & Masuk' : 'Masuk';
+            }
+        });
+        
+        async function handleSuccess(user) {
+            let role = 'student';
+            let fullName = '';
+            
+            if (user.user_metadata?.role) {
+                role = user.user_metadata.role;
+            } else if (user.email.endsWith('@teacher.unsika.ac.id')) {
+                role = 'teacher';
+            } else if (user.email.endsWith('@feb.unsika.ac.id')) {
+                role = 'admin';
+            }
+            
+            fullName = user.user_metadata?.full_name || generateFullName(user.email, role);
+            
+            localStorage.setItem('siRuang_user', JSON.stringify({
+                email: user.email,
+                role: role,
+                fullName: fullName,
+                loginTime: new Date().toISOString()
+            }));
+            
+            window.location.href = 'index.html';
+        }
+        
+        function generateFullName(email, role) {
+            const namePart = email.split('@')[0].replace(/[._]/g, ' ');
+            const capitalized = namePart.split(' ').map(w => 
+                w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+            ).join(' ');
+            if (role === 'admin') return 'Administrator FEB';
+            return capitalized;
+        }
+        
+        function showError(msg) {
+            const el = document.getElementById('error-message');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 5000);
+        }
+        
+        function showSuccess(msg) {
+            const el = document.getElementById('success-message');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3000);
+        }
+        
+        function clearMessages() {
+            document.getElementById('error-message').classList.remove('show');
+            document.getElementById('success-message').classList.remove('show');
+        }
+        
+        function clearTestData() {
+            localStorage.removeItem('siRuang_user');
+            alert('Data login berhasil dihapus!');
+            location.reload();
+        }
+        
+        function logout() {
+            localStorage.removeItem('siRuang_user');
+            sb.auth.signOut();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
